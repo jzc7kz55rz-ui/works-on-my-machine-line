@@ -4,7 +4,6 @@ ENTRY = "It works on my machine because my machine has the one undocumented env 
 MAX_CHARS = 200  # the gate accepts 1..200 characters
 
 
-
 def entry_text():
     text = ENTRY.strip()
     assert 1 <= len(text) <= MAX_CHARS, "entry must fit the gate"
