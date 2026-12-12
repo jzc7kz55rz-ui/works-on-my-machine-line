@@ -1,25 +1,26 @@
-import os
+"""Confess why it only works on this one machine."""
 
-ENTRY = "It works on my machine because my machine has the one undocumented env var, three cached miracles, and a timezone that politely lies to the tests."
-MAX_CHARS = 200  # the gate accepts 1..200 characters
+from pathlib import Path
+
+CONFESSION = "It works on my machine because my machine has the one undocumented env var, three cached miracles, and a timezone that politely lies to the tests."
+LIMIT = 200
 
 
-def entry_text():
-    text = ENTRY.strip()
-    assert 1 <= len(text) <= MAX_CHARS, "entry must fit the gate"
+def checked_confession():
+    text = CONFESSION.strip()
+    if not 1 <= len(text) <= LIMIT:
+        raise ValueError("confession must fit the gate")
     return text
 
 
-def main():
-    out_dir = "/output"
+def confess():
+    log = Path("/output/entry.txt")
     try:
-        os.makedirs(out_dir, exist_ok=True)
-        path = os.path.join(out_dir, "entry.txt")
+        log.parent.mkdir(parents=True, exist_ok=True)
     except OSError:
-        path = "entry.txt"
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(entry_text())
+        log = Path("entry.txt")
+    log.write_text(checked_confession(), encoding="utf-8")
 
 
 if __name__ == "__main__":
-    main()
+    confess()
